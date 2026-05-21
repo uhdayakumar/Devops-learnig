@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: devops-learning-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: devops-learning
+  template:
+    metadata:
+      labels:
+        app: devops-learning
+    spec:
+      containers:
+        - name: web
+          image: devops-learning-sample:latest
+          ports:
+            - containerPort: 8080
